@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>🍎 Fun Apple Facts Game!</title>
+
+  <style>
+
+    body {
+
+      text-align: center;
+
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+
+      background: linear-gradient(to bottom right, #ffefd5, #ffe4b5);
+
+      height: 100vh;
+
+      margin: 0;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      align-items: center;
+
+    }
+
+    h1 {
+
+      color: #b22222;
+
+      text-shadow: 2px 2px #fff;
+
+    }
+
+    #apple {
+
+      width: 180px;
+
+      cursor: pointer;
+
+      transition: transform 0.3s;
+
+      border-radius: 50%;
+
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+
+    }
+
+    #apple:hover {
+
+      transform: scale(1.15);
+
+    }
+
+    #fact-box {
+
+      margin-top: 30px;
+
+      font-size: 22px;
+
+      color: #333;
+
+      font-weight: bold;
+
+      opacity: 0;
+
+      transition: opacity 0.5s ease;
+
+      background-color: #fff3e0;
+
+      border: 2px solid #ffb347;
+
+      border-radius: 10px;
+
+      padding: 15px;
+
+      width: 60%;
+
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1>🍎 Click the Apple for a Fun Fact!</h1>
+
+  <img id="apple" src="https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg" alt="Apple">
+
+  <div id="fact-box"></div>
+
+  <audio id="pop-sound" src="https://actions.google.com/sounds/v1/cartoon/pop.ogg"></audio>
+
+
+
+  <script>
+
+    const facts = [
+
+      "Apples float because they are 25% air!",
+
+      "There are over 7,500 varieties of apples in the world!",
+
+      "Apple trees can live for more than 100 years!",
+
+      "The science of growing apples is called pomology.",
+
+      "It takes about 36 apples to make one gallon of apple cider.",
+
+      "Apples are part of the rose family, like pears and cherries!",
+
+      "Apples were the favorite fruit of ancient Greeks and Romans.",
+
+      "The world’s largest apple weighed over 4 pounds!"
+
+    ];
+
+
+
+    const apple = document.getElementById('apple');
+
+    const factBox = document.getElementById('fact-box');
+
+    const popSound = document.getElementById('pop-sound');
+
+
+
+    apple.addEventListener('click', function() {
+
+      const randomFact = facts[Math.floor(Math.random() * facts.length)];
+
+      factBox.textContent = randomFact;
+
+      factBox.style.opacity = 1;
+
+      popSound.currentTime = 0;
+
+      popSound.play();
+
+    });
+
+  </script>
+
+</body>
+
+</html>
